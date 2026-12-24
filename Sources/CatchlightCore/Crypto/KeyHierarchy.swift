@@ -14,7 +14,8 @@
 //  mnemonic by `MasterKeyDerivation` (also HKDF-SHA-256).
 //
 //      Master Key (32 bytes, from HKDF(mnemonic), Keychain-only)
-//        ├── HKDF info "catchlight-sqlcipher-db-v1"  → DB Key (SQLCipher)
+//        ├── HKDF info "catchlight-sqlcipher-db-v1"  → DB Key (no app uses it;
+//        │                                             the info string is frozen)
 //        ├── HKDF info "catchlight-manifest-hmac-v1" → Manifest HMAC Key
 //        ├── HKDF info "catchlight-capture-inbox-v1" → Capture inbox X25519 key
 //        │                                             (CaptureInbox.swift; only its
@@ -53,7 +54,9 @@ public struct KeyHierarchy: Sendable {
         self.masterKey = masterKey
     }
 
-    /// SQLCipher database key. Derived at every database open; never stored.
+    /// Whole-database key. No app uses it: stores seal each Take under its own
+    /// key (`itemKey(takeUUID:)`). The info string is frozen contract bytes,
+    /// despite the database library it names. Derived on demand; never stored.
     public func databaseKey() -> SymmetricKey {
         HKDF<SHA256>.deriveKey(
             inputKeyMaterial: masterKey,
