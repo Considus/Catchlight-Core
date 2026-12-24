@@ -59,7 +59,7 @@ Beyond that:
 - Nothing you write is ever sent to us. No server of ours, no analytics, and no network calls from Core at all. Sync writes into a folder you choose, with every Take sealed first. Don't add another way for data to leave, or send more that way.
 - Encryption is always on. It's never optional, and there's no switch for it.
 - Everything in Core works offline. Sync is something extra, and running with no cloud folder at all is a proper way to use Catchlight.
-- The cloud folder holds your encrypted Takes and their encrypted index, plus a few small unencrypted files, none holding anything you wrote. One has the format version, account creation date and app version. A sync lock has an ID for the device syncing and the time it started. Pairing files are for setting up a second device, which no app uses yet. Nothing else should join them.
+- Sync puts your encrypted Takes and their encrypted index in the cloud folder, plus a few small unencrypted files, none holding anything you wrote. One has the format version, account creation date and app version. A sync lock has an ID for the device syncing and the time it started. Pairing files are for setting up a second device, which no app uses yet. The apps also make an Import folder there for your own notes. Those files aren't encrypted, and they stay until you remove them. Our code should put nothing else in the cloud folder.
 
 ## Can I check the App Store build?
 
