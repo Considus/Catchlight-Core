@@ -22,7 +22,7 @@ swift test   --scratch-path "$BUILD_DIR/spm"
 ## Pull requests
 
 - Every PR has to pass `swift test` with no regressions.
-- No analytics, no telemetry, nothing transmitted off the device. Ever.
+- No analytics, no telemetry, no network calls, nothing sent to us. Ever. And don't add any new way for data to leave the device, or send more by the ways it already does.
 - No change to the format Takes are saved in unless the apps have agreed a way to read the old one, because people's existing Takes are written in it.
 - Follow the code style that is already there.
 - No third-party dependencies without talking about it first.
